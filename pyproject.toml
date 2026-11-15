@@ -4,7 +4,7 @@ version = "0.1.1"
 authors = [
     { name = "Matthew Dean Martin", email = "matthewdeanmartin@gmail.com" },
 ]
-description = "Drop in replacment for random that always returns 4 or 4/6"
+description = "An xkcd 221-inspired Python random module with a deliberately predictable default"
 readme = "README.md"
 requires-python = ">=3.8"
 classifiers = [
@@ -27,8 +27,10 @@ dependencies = [
 
 
 [project.urls]
-"Homepage" = "https://github.com/matthewdeanmartin/xkcd-random"
-"Bug Tracker" = "https://github.com/matthewdeanmartin/xkcd-random/issues"
+"Homepage" = "https://matthewdeanmartin.github.io/xkcd_random/"
+"Documentation" = "https://xkcd-random.readthedocs.io/en/latest/"
+"Source" = "https://github.com/matthewdeanmartin/xkcd_random"
+"Bug Tracker" = "https://github.com/matthewdeanmartin/xkcd_random/issues"
 
 
 [dependency-groups]

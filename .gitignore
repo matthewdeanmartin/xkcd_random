@@ -209,3 +209,6 @@ __marimo__/
 /SOURCE.md
 /junit.xml
 .idea
+/landing/public/
+/landing/resources/
+/landing/.hugo_build.lock

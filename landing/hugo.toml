@@ -1,0 +1,11 @@
+baseURL = 'https://matthewdeanmartin.github.io/xkcd_random/'
+locale = 'en-US'
+title = 'xkcd random four'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[params]
+  description = 'A deliberately predictable Python random module inspired by xkcd 221, with an opt-in system entropy core.'
+
+[outputs]
+  home = ['HTML', 'Sitemap']

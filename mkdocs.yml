@@ -1,0 +1,16 @@
+site_name: xkcd random four
+site_url: https://xkcd-random.readthedocs.io/en/latest/
+site_description: An xkcd 221-inspired Python random module with a deliberately predictable default.
+repo_url: https://github.com/matthewdeanmartin/xkcd_random
+edit_uri: edit/main/docs/
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - Usage: usage.md
+  - Limitations and provenance: limitations.md
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
