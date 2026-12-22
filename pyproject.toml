@@ -35,6 +35,12 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    # Called by make targets and scripts; CI used to install these with pipx.
+    "isort",
+    "black",
+    "hatch",
+    "coderoller; python_version >= '3.12'",
+
     "jiggle-version>=2.1.0",
     "keepachangelog-manager-fork[all]>=6.6.0; python_version >= '3.9'",
     "troml-dev-status>=0.6.0; python_version >= '3.9'",
