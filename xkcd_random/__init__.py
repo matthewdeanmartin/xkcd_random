@@ -40,6 +40,9 @@ discrete distributions
 from __future__ import annotations
 
 import os as _os
+
+# from os import urandom as _urandom
+from _collections_abc import Sequence as _Sequence
 from bisect import bisect as _bisect
 from itertools import accumulate as _accumulate
 from itertools import repeat as _repeat
@@ -61,9 +64,6 @@ from math import tau as TWOPI
 from operator import index as _index
 from typing import Any
 
-# from os import urandom as _urandom
-from _collections_abc import Sequence as _Sequence
-
 # import xkcd_random._random as _random
 from xkcd_random._random import BaseCore, SystemCore, XKCDCore
 from xkcd_random.override_style import SimpleOverrideXKCDRandom
@@ -74,8 +74,8 @@ from xkcd_random.override_style import SimpleOverrideXKCDRandom
 
 
 __all__ = [
-    "SimpleOverrideXKCDRandom",
     "Random",
+    "SimpleOverrideXKCDRandom",
     "SystemRandom",
     "betavariate",
     "binomialvariate",
@@ -162,7 +162,7 @@ class Random:
     def getstate(self):
         try:
             s = self._core.getstate()
-        except Exception:
+        except Exception:  # noqa: BLE001 - a custom core may not support getstate
             s = None
         return (self.VERSION, s, self.gauss_next)
 
@@ -952,7 +952,7 @@ class SystemRandom(Random):
 
     def seed(self, *args, **kwds):
         "Stub method.  Not used for a system random number generator."
-        return None
+        return
 
     def _notimplemented(self, *args, **kwds):
         "Method should not be called for a system random number generator."
@@ -1014,7 +1014,7 @@ def _test_generator(n, func, args):
     high = max(data)
 
     print(f"{t1 - t0:.3f} sec, {n} times {func.__name__}{args!r}")
-    print("avg %g, stddev %g, min %g, max %g\n" % (xbar, sigma, low, high))
+    print(f"avg {xbar:g}, stddev {sigma:g}, min {low:g}, max {high:g}\n")
 
 
 def _test(N=10_000):

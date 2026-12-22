@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import secrets
-from typing import Optional
 
 RECIP_BPF = 2**-53  # float52 mantissa + 1 guard bit like CPython
 
@@ -16,7 +15,7 @@ class BaseCore:
         raise NotImplementedError
 
     # Optionals for stateful cores:
-    def seed(self, _a: Optional[int | bytes | bytearray | str] = None) -> None: ...
+    def seed(self, _a: int | bytes | bytearray | str | None = None) -> None: ...
 
     def getstate(self):
         return ()
